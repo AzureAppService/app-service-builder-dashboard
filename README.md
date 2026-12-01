@@ -6,18 +6,31 @@ A self-contained Next.js dashboard for [Azure App Service Builder](https://build
 
 ## Run locally
 
-With Node.js 24:
+Install Git and Node.js 24 (including npm), then clone the starter or your own fork:
 
 ```sh
+git clone https://github.com/AzureAppService/app-service-builder-dashboard.git
+cd app-service-builder-dashboard
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. To check your changes, run `npm run lint`, `npm test`, and `npm run build`. `npm start` starts the packaged production app.
+Open `http://localhost:3000`. Stop the dev server before checking the production build on the same port:
+
+```sh
+npm run lint
+npm test
+npm run build
+npm start
+```
 
 ## Deploy to App Service Builder
 
-Use the [Builder ZIP-source guide](https://builder.appservice.azure.com/docs/guides/deploy-zip-source/) or connect a repository containing this starter. Keep `builder.yaml` at the source root. The manifest builds the standalone Next.js server and checks `/health` on port 8080. No variables are required.
+Use an Azure subscription with permission to create and deploy Builder apps in a [supported region](https://builder.appservice.azure.com/docs/resources/regions/) with Node.js 24 (for example, West US 2). Builder is a development/test preview.
+
+1. Fork the starter and push any changes to your fork. In the [Builder Portal](https://builder.appservice.azure.com/), select **Create > Let Builder handle it**, authorize the Builder GitHub App for the fork, and select the fork and branch. Use the repository root as the source root. To deploy local files instead, follow the [ZIP-source guide](https://builder.appservice.azure.com/docs/guides/deploy-zip-source/) with `builder.yaml` at the ZIP root.
+2. Select your test subscription, resource group and region, then **Create and deploy**. The manifest builds the standalone Next.js server and checks `/health` on port 8080. No variables are required.
+3. Wait for success in **Versions**, then open the runtime URL from **Overview**. Confirm the dashboard shows **Demo data** and **129 orders** before applying any filters.
 
 If your directory defaults to requiring [visitor sign-in](https://builder.appservice.azure.com/docs/guides/authentication/), set Authentication to **Off** only when you intend to share the fictional data publicly and your organization allows it.
 

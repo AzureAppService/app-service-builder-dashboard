@@ -2,8 +2,6 @@
 
 A self-contained Next.js dashboard for [Azure App Service Builder](https://builder.appservice.azure.com/docs/). It includes fictional orders, paid revenue and order metrics, two charts, and a filterable, paginated order table. It needs no database, Azure dependency, or visitor sign-in.
 
-[Open the hosted demo](https://northstar-dashboard-js-8ce24ce2.app.westus2.builderapps.dev).
-
 ## Run locally
 
 Install Git and Node.js 24 (including npm), then clone the starter or your own fork:
